@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_gym_inherit" model="ir.ui.view">
+        <name>res.partner.form.gym.inherit</name>
+        <model>res.partner</model>
+        <inherit_id ref="base.view_partner_form"/>
+        <arch TYPE="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Gym Information" name="gym_info">
+                    <group>
+                        <group string="Gym Status">
+                            <field name="is_gym_member"/>
+                            <field name="is_coach"/>
+                            <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                            <field name="coach_id" attrs="{'invisible': [('is_gym_member', '=', False)]}"/>
+                        </group>
+                        <group string="Body Measurements &amp; Medical">
+                            <field name="weight"/>
+                            <field name="height"/>
+                            <field name="bmi"/>
+                            <field name="emergency_contact"/>
+                            <field name="medical_notes"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </arch>
+    </record>
+
+    <record id="action_gym_members" model="ir.actions.act_window">
+        <name>Gym Members</name>
+        <res_model>res.partner</res_model>
+        <view_mode>kanban,tree,form</view_mode>
+        <domain>[('is_gym_member', '=', True)]</domain>
+        <context>{'default_is_gym_member': True}</context>
+    </record>
+
+    <record id="action_gym_coaches" model="ir.actions.act_window">
+        <name>Gym Coaches</name>
+        <res_model>res.partner</res_model>
+        <view_mode>kanban,tree,form</view_mode>
+        <domain>[('is_coach', '=', True)]</domain>
+        <context>{'default_is_coach': True, 'default_is_gym_member': False}</context>
+    </record>
+
+    <menuitem id="menu_gym_root" name="Gym Management" sequence="10" web_icon="gym_management,static/description/icon.png"/>
+    <menuitem id="menu_gym_members" name="Members" parent="menu_gym_root" action="action_gym_members" sequence="10"/>
+    <menuitem id="menu_gym_coaches" name="Coaches" parent="menu_gym_root" action="action_gym_coaches" sequence="20"/>
+</odoo>
